@@ -157,3 +157,6 @@ In this example we set the `selectedGamemode` using the `setSelectedGamemode()` 
 To get data from the `cameraApi` field the overlay needs to have a camera selected. Despite the `selectedGamemode` being selected through code, the selected camera is decided through the user typed "camera API" field in the caster bridge interface.
 
 <img width="309" height="156" alt="image" src="https://github.com/user-attachments/assets/6a05c2a2-b6c9-4005-937d-37910d36e055" />
+
+## More examples
+If you are still looking for more code examples to get you started take a look at the [OD Caster Template](https://github.com/dennssen/OD-Overlay-Template). It takes use of the entire API for it's overlays and is a great place to start when creating your own overlay.
