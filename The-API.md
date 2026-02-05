@@ -36,7 +36,7 @@ As you can see the GameState holds a few fields that are nullable. For the `game
 
 *Note: Basic types (types that are inside of GameState types) are found on the [Basic Types](link) page*
 
-### GameData
+### gameData
 ```ts
 type GameData = {
  players: Player[],
@@ -47,7 +47,17 @@ type GameData = {
 
 This is the exact same type as the `ReplayFrame` from the spectator API and holds all the data in the server for a single frame (excluding world state). This is not recommended to be used in overlays at the moment, because the data can get very large on servers above 20+ players and will start impacting the performance of the spectator client, even on low polling rate.
 
-### GamemodeData
+### gamemodes
+```ts
+type SimpleGamemode = {
+ slotId: string,
+ position: Vec3,
+ rotation: Quat
+}
+```
+`Gamemodes` holds a list of all gamemodes, but in a much simpler format. The slotId of a gamemode is used to get the data from the `selectedGamemode` field. See how to select a gamemode [here](link).
+
+### selectedGamemode
 ```ts
 type GamemodeData = {
  slotId: string,
@@ -60,9 +70,13 @@ type GamemodeData = {
 }
 ```
 
-This is the data recieved by the `selectedGamemode`. See `GamemodeTeam` in [Basic Types](link).
+See `GamemodeTeam` in [Basic Types](link).
 
-### CameraApi
+### cameras
+
+This field is just a list of all the `cameraId`s the spectator user has installed. The `cameraId` can be used get data from the `cameraApi` field. See how to select a camera [here](link)
+
+### cameraApi
 ```ts
 type CameraApi = {
  gamemodeId: string, // the slotId of the gamemode the camera is spectating
@@ -82,7 +96,7 @@ This is the data gotten from the camera config. This is technically compatible w
 
 `OverlayTeam`, `Round` and `ShotInfo` can be found in the [Basic Types](link) page.
 
-### CasterTeams
+### casterTeams
 ```ts
 type CasterTeam = {
  name: string, // the teams name, set in the caster bridge interface
