@@ -1,4 +1,4 @@
-The OD Caster Bridge polls and enhances multiple endpoints from the spectator API into one websocket message for overlays to use. This page explains how to websocket runs and how to use the data provided by the websocket.
+The OD Caster Bridge polls and enhances multiple endpoints from the spectator API into one websocket message for overlays to use. This page explains how the websocket runs and how to use the data provided by the websocket.
 
 ## How the websocket works
 The websocket is integrated into the caster bridge app. This means it will only be running while the caster bridge is running. The websocket will send a message at an interval set in the Caster Bridge settings.
