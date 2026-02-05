@@ -34,3 +34,63 @@ If you are instanlty interested in knowing what data each of these fields hold y
 As you can see the GameState holds a few fields that are nullable. For the `gameData` field this is purely because there is no data unless the spectator api has been polled at least once for it. However, `selectedGamemode` and `cameraApi` can be null because the websocket does not know which **gamemode** or **camera** data you want, these have to be set by the overlay before they are accessable.
 > See how to select them here: ([gamemode](link), [camera](link))
 
+*Note: Basic types (types that are inside of GameState types) are found on the [Basic Types](link) page*
+
+### GameData
+```ts
+type GameData = {
+ players: Player[],
+ spectators: Spectator[],
+ balls: Ball[]
+}
+```
+
+This is the exact same type as the `ReplayFrame` from the spectator API and holds all the data in the server for a single frame (excluding world state). This is not recommended to be used in overlays at the moment, because the data can get very large on servers above 20+ players and will start impacting the performance of the spectator client, even on low polling rate.
+
+### GamemodeData
+```ts
+type GamemodeData = {
+ slotId: string,
+ timeSeconds: number,
+ secondaryTimeSeconds: number,
+ isGameRunning: boolean,
+ totalRounds: number,
+ useBestOf: boolean,
+ team: GamemodeTeam[]
+}
+```
+
+This is the data recieved by the `selectedGamemode`. See `GamemodeTeam` in [Basic Types](link).
+
+### CameraApi
+```ts
+type CameraApi = {
+ gamemodeId: string, // the slotId of the gamemode the camera is spectating
+ home: OverlayTeam,
+ away: OverlayTeam,
+ rounds: { [index: number]: Round },
+ followedPlayer: string, // the player name of the player being followed by the camera (POV mode follow). Empty string = no follow.
+ lastShotInfo: ShotInfo,
+ isGracePeriod: boolean, // "grace period" is when only 1 team can touch the ball.
+ isOvertime: boolean,
+ bestOf: number,
+ matchLengthSeconds: number
+}
+```
+
+This is the data gotten from the camera config. This is technically compatible with any camera config that has an `api` field in it's `customData`, however the above fields are the only accessible fields from the `api` field. This can be updated to include more in the future so i'm open to suggestions in the issues tab.
+
+`OverlayTeam`, `Round` and `ShotInfo` can be found in the [Basic Types](link) page.
+
+### CasterTeams
+```ts
+type CasterTeam = {
+ name: string, // the teams name, set in the caster bridge interface
+ logoUrl: string, // logo uploaded through the caster bridge interface
+}
+
+type CasterTeams = {
+ home: CasterTeam,
+ away: CasterTeam
+}
+```
