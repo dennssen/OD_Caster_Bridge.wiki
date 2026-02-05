@@ -32,7 +32,7 @@ type GameState = {
 If you are instanlty interested in knowing what data each of these fields hold you can keep scrolling.
 
 As you can see the GameState holds a few fields that are nullable. For the `gameData` field this is purely because there is no data unless the spectator api has been polled at least once for it. However, `selectedGamemode` and `cameraApi` can be null because the websocket does not know which **gamemode** or **camera** data you want, these have to be set by the overlay before they are accessable.
-> See how to select them here: ([gamemode](https://github.com/dennssen/OD_Caster_Bridge/wiki/The-API#how-to-select-a-gamemode), [camera](https://github.com/dennssen/OD_Caster_Bridge/wiki/The-API#how-to-select-a-gamemode))
+> See how to select them here: ([gamemode](https://github.com/dennssen/OD_Caster_Bridge/wiki/The-API#how-to-select-a-gamemode), [camera](https://github.com/dennssen/OD_Caster_Bridge/wiki/The-API#how-to-select-a-camera))
 
 *Note: Basic types (types that are inside of GameState types) are found on the [Basic Types](https://github.com/dennssen/OD_Caster_Bridge/wiki/Basic-Types) page*
 
