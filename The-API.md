@@ -29,3 +29,8 @@ type GameState = {
   casterTeams: CasterTeams
 }
 ```
+If you are instanlty interested in knowing what data each of these fields hold you can keep scrolling.
+
+As you can see the GameState holds a few fields that are nullable. For the `gameData` field this is purely because there is no data unless the spectator api has been polled at least once for it. However, `selectedGamemode` and `cameraApi` can be null because the websocket does not know which **gamemode** or **camera** data you want, these have to be set by the overlay before they are accessable.
+> See how to select them here: ([gamemode](link), [camera](link))
+
