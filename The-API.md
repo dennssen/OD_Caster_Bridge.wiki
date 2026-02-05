@@ -32,9 +32,9 @@ type GameState = {
 If you are instanlty interested in knowing what data each of these fields hold you can keep scrolling.
 
 As you can see the GameState holds a few fields that are nullable. For the `gameData` field this is purely because there is no data unless the spectator api has been polled at least once for it. However, `selectedGamemode` and `cameraApi` can be null because the websocket does not know which **gamemode** or **camera** data you want, these have to be set by the overlay before they are accessable.
-> See how to select them here: ([gamemode](link), [camera](link))
+> See how to select them here: ([gamemode](https://github.com/dennssen/OD_Caster_Bridge/wiki/The-API#how-to-select-a-gamemode), [camera](https://github.com/dennssen/OD_Caster_Bridge/wiki/The-API#how-to-select-a-gamemode))
 
-*Note: Basic types (types that are inside of GameState types) are found on the [Basic Types](link) page*
+*Note: Basic types (types that are inside of GameState types) are found on the [Basic Types](https://github.com/dennssen/OD_Caster_Bridge/wiki/Basic-Types) page*
 
 ### gameData
 ```ts
@@ -55,7 +55,7 @@ type SimpleGamemode = {
  rotation: Quat
 }
 ```
-`Gamemodes` holds a list of all gamemodes, but in a much simpler format. The slotId of a gamemode is used to get the data from the `selectedGamemode` field. See how to select a gamemode [here](link).
+`Gamemodes` holds a list of all gamemodes, but in a much simpler format. The slotId of a gamemode is used to get the data from the `selectedGamemode` field. See how to select a gamemode [here](https://github.com/dennssen/OD_Caster_Bridge/wiki/The-API#how-to-select-a-gamemode).
 
 ### selectedGamemode
 ```ts
@@ -70,11 +70,11 @@ type GamemodeData = {
 }
 ```
 
-See `GamemodeTeam` in [Basic Types](link).
+See `GamemodeTeam` in [Basic Types](https://github.com/dennssen/OD_Caster_Bridge/wiki/Basic-Types).
 
 ### cameras
 
-This field is just a list of all the `cameraId`s the spectator user has installed. The `cameraId` can be used get data from the `cameraApi` field. See how to select a camera [here](link)
+This field is just a list of all the `cameraId`s the spectator user has installed. The `cameraId` can be used get data from the `cameraApi` field. See how to select a camera [here](https://github.com/dennssen/OD_Caster_Bridge/wiki/The-API#how-to-select-a-gamemode)
 
 ### cameraApi
 ```ts
@@ -94,7 +94,7 @@ type CameraApi = {
 
 This is the data gotten from the camera config. This is technically compatible with any camera config that has an `api` field in it's `customData`, however the above fields are the only accessible fields from the `api` field. This can be updated to include more in the future so i'm open to suggestions in the issues tab.
 
-`OverlayTeam`, `Round` and `ShotInfo` can be found in the [Basic Types](link) page.
+`OverlayTeam`, `Round` and `ShotInfo` can be found in the [Basic Types](https://github.com/dennssen/OD_Caster_Bridge/wiki/Basic-Types) page.
 
 ### casterTeams
 ```ts
