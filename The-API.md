@@ -108,3 +108,52 @@ type CasterTeams = {
  away: CasterTeam
 }
 ```
+The `casterTeams` field is data give by the user through the caster bridge interface and can be edited even if the caster bridge is not connected to the overlay or spectator API.
+
+<img width="318" height="692" alt="image" src="https://github.com/user-attachments/assets/de87788e-9cac-455d-98e1-c6f09e54ca16" />
+
+## How to select a gamemode
+To get data from the `selectedGamemode` field the overlay needs to have a gamemode selected. Only 1 gamemode can be selected at a time so be careful not to have an overlay with a conflicting gamemode selected or it will interfere with your other overlays. The best practice for is to use the arena selected by the camera available in the `cameraApi.gamemodeId` field.
+
+Select Example:
+```js
+const ws = new WebSocket("ws://localhost:8080");
+
+let currentGamemodeId = "";
+
+function setSelectedGamemode(gamemodeId) {
+    if (gamemodeId !== currentGamemodeId) {
+        ws.send(JSON.stringify({
+            action: "setSubscribedGamemode",
+            slotId: gamemodeId
+        }));
+    }
+
+    currentGamemodeId = gamemodeId;
+}
+
+// This is our main update loop
+ws.onmessage = (e) => {
+    setSelectedGamemode("TKB_PlazaEast");
+
+    const data = JSON.parse(e.data);
+    let gamemode = null;
+
+    if (data.selectedGamemode !== null) {
+        gamemode = data.selectedGamemode;
+    }
+
+    if (gamemode == null) {
+        return;
+    }
+
+    console.log(gamemode.isGameRunning);
+}
+```
+
+In this example we set the `selectedGamemode` using the `setSelectedGamemode()` function. This only sends the selected gamemode when necessary so in this example it only gets sent once. Then if the `selectedGamemode` data is available through the websocket, we print to the console whether the game is running or not.
+
+## How to select a camera
+To get data from the `cameraApi` field the overlay needs to have a camera selected. Despite the `selectedGamemode` being selected through code, the selected camera is decided through the user typed "camera API" field in the caster bridge interface.
+
+<img width="309" height="156" alt="image" src="https://github.com/user-attachments/assets/6a05c2a2-b6c9-4005-937d-37910d36e055" />
