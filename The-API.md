@@ -66,7 +66,7 @@ type GamemodeData = {
  isGameRunning: boolean,
  totalRounds: number,
  useBestOf: boolean,
- team: GamemodeTeam[]
+ teams: GamemodeTeam[]
 }
 ```
 
