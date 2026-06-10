@@ -146,3 +146,12 @@ type CasterTeam = {
  logoUrl: string
 }
 ```
+
+### MatchData
+```ts
+type MatchData = {
+ host: string,
+ name: string,
+ stage: string
+}
+```
