@@ -26,7 +26,8 @@ type GameState = {
   selectedGamemode?: GamemodeData,
   cameras: string[],
   cameraApi?: CameraApi,
-  casterTeams: CasterTeams
+  casterTeams: CasterTeams,
+  matchData: MatchData
 }
 ```
 If you are instanlty interested in knowing what data each of these fields hold you can keep scrolling.
