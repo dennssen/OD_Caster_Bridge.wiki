@@ -113,6 +113,15 @@ type Stats = {
 }
 ```
 
+### OverlayPlayer
+```ts
+type OverlayPlayer = {
+ stats: Stats,
+ velocity: Vec3,
+ transform: Transform
+}
+```
+
 ### ShotInfo
 ```ts
 type ShotInfo = {
@@ -135,7 +144,7 @@ type Round = {
 ### OverlayTeam
 ```ts
 type OverlayTeam = {
- players: { [name: string]: Stats }
+ players: { [name: string]: OverlayPlayer }
 }
 ```
 
