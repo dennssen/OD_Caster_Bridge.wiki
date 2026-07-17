@@ -83,6 +83,7 @@ type CameraApi = {
  gamemodeId: string, // the slotId of the gamemode the camera is spectating
  home: OverlayTeam,
  away: OverlayTeam,
+ ball: Ball,
  rounds: { [index: number]: Round },
  followedPlayer: string, // the player name of the player being followed by the camera (POV mode follow). Empty string = no follow.
  lastShotInfo: ShotInfo,
