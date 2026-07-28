@@ -109,7 +109,8 @@ type GamemodeTeam = {
 type Stats = {
  goals: number,
  saves: number,
- assists: number
+ assists: number,
+ possession: number,
 }
 ```
 
@@ -144,7 +145,8 @@ type Round = {
 ### OverlayTeam
 ```ts
 type OverlayTeam = {
- players: { [name: string]: OverlayPlayer }
+ players: { [name: string]: OverlayPlayer },
+ possession: number,
 }
 ```
 
